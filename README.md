@@ -185,7 +185,8 @@ src/publish_hf.py          upload model / deploy Space
 notebooks/01_eda.ipynb     exploratory analysis (executed)
 outputs/figures/           EDA, confusion matrices, curves, errors
 docs/model_card.md         Hugging Face model card
-docs/presentation_outline.md
+docs/presentation_outline.md  timed two-speaker outline for the video
+docs/presentation.pptx     the 12-slide deck used in the presentation
 ```
 
 Trained weights are **not** committed; `outputs/models/*.pt` is git-ignored.

@@ -46,8 +46,9 @@ https://huggingface.co/{model_repo}
 """
 
 SPACE_REQUIREMENTS = """streamlit>=1.36
-torch>=2.2
-torchvision>=0.17
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.6.0+cpu
+torchvision==0.21.0+cpu
 pillow>=10.0
 numpy>=1.24
 huggingface_hub>=0.23
