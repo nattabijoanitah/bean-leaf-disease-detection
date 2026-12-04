@@ -1,0 +1,116 @@
+{
+  "baseline_cnn": {
+    "arch": "small_cnn",
+    "img_size": 112,
+    "params": 1173987,
+    "test_loss": 0.4800165668129921,
+    "accuracy": 0.8046875,
+    "macro_f1": 0.7986345709234325,
+    "per_class": {
+      "angular_leaf_spot": {
+        "precision": 0.8604651162790697,
+        "recall": 0.8604651162790697,
+        "f1": 0.8604651162790697,
+        "support": 43
+      },
+      "bean_rust": {
+        "precision": 0.8125,
+        "recall": 0.6046511627906976,
+        "f1": 0.6933333333333334,
+        "support": 43
+      },
+      "healthy": {
+        "precision": 0.7547169811320755,
+        "recall": 0.9523809523809523,
+        "f1": 0.8421052631578947,
+        "support": 42
+      }
+    },
+    "confusion_matrix": [
+      [
+        37,
+        4,
+        2
+      ],
+      [
+        6,
+        26,
+        11
+      ],
+      [
+        0,
+        2,
+        40
+      ]
+    ],
+    "latency_ms_per_image": 8.03402264912923,
+    "safety": {
+      "diseased_leaves": 86,
+      "diseased_missed_as_healthy": 13,
+      "diseased_missed_rate": 0.1511627906976744
+    }
+  },
+  "mobilenetv3": {
+    "arch": "mobilenet_v3_small",
+    "img_size": 224,
+    "params": 1520931,
+    "test_loss": 0.25103092659264803,
+    "accuracy": 0.8828125,
+    "macro_f1": 0.8820626544508833,
+    "per_class": {
+      "angular_leaf_spot": {
+        "precision": 0.7959183673469388,
+        "recall": 0.9069767441860465,
+        "f1": 0.8478260869565217,
+        "support": 43
+      },
+      "bean_rust": {
+        "precision": 0.8888888888888888,
+        "recall": 0.7441860465116279,
+        "f1": 0.810126582278481,
+        "support": 43
+      },
+      "healthy": {
+        "precision": 0.9767441860465116,
+        "recall": 1.0,
+        "f1": 0.9882352941176471,
+        "support": 42
+      }
+    },
+    "confusion_matrix": [
+      [
+        39,
+        4,
+        0
+      ],
+      [
+        10,
+        32,
+        1
+      ],
+      [
+        0,
+        0,
+        42
+      ]
+    ],
+    "latency_ms_per_image": 10.34097671508789,
+    "safety": {
+      "diseased_leaves": 86,
+      "diseased_missed_as_healthy": 1,
+      "diseased_missed_rate": 0.011627906976744186
+    },
+    "error_examples": [
+      67,
+      85,
+      37,
+      69,
+      6,
+      52,
+      50,
+      68,
+      56
+    ]
+  },
+  "best_model": "mobilenetv3"
+}

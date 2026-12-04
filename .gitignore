@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Trained weights are hosted on the Hugging Face Hub, not committed
+outputs/models/*.pt
+outputs/models/*.pth
+
+# Data cache
+data/
+*.parquet
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Logs and scratch
+outputs/*.log
+*.tmp
