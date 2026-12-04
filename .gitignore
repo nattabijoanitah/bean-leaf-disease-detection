@@ -8,6 +8,7 @@ venv/
 # Trained weights are hosted on the Hugging Face Hub, not committed
 outputs/models/*.pt
 outputs/models/*.pth
+outputs/models/*.onnx
 
 # Data cache
 data/

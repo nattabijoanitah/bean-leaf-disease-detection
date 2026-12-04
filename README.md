@@ -3,8 +3,8 @@
 **A phone-friendly screening tool that tells Ugandan bean farmers whether a leaf is healthy,
 has angular leaf spot, or has bean rust.**
 
-- **Hosted app:** https://huggingface.co/spaces/nattabijoanitah/bean-leaf-doctor
-- **Model on Hugging Face:** https://huggingface.co/nattabijoanitah/bean-leaf-mobilenetv3
+- **Hosted app:** https://nattly-bean-leaf-doctor.static.hf.space
+- **Model on Hugging Face:** https://huggingface.co/nattly/bean-leaf-mobilenetv3
 - **Authors:** Nattabi Joanitah and Namugwanya Rahmah
 
 ---
@@ -132,10 +132,15 @@ extension officer" message. Photos are processed in memory and not stored.
 
 ## 6. The application
 
-`app.py` (Streamlit) accepts a camera photo or an upload, validates it (file type, size, minimum
-dimensions, image decodability), shows the prediction with a plain-language verdict, advice, and
-the three class probabilities. The layout is single-column with a 720px maximum width, so it
-stacks cleanly on phone screens.
+The hosted app is a **static site with client-side inference**: MobileNetV3 is exported to ONNX
+and runs in the browser with ONNX Runtime Web (WASM), so the photo never leaves the phone and the
+demo needs no server. It accepts a camera photo or an upload, validates it (file type, size,
+minimum dimensions, image decodability), shows the prediction with a plain-language verdict,
+advice, and the three class probabilities. The layout is single-column with a 720px maximum
+width, so it stacks cleanly on phone screens. The first visit downloads the ~6 MB model.
+
+`app.py` is the same interface in Streamlit (torch on the server) for local use; `space/` holds
+the static front end.
 
 ![App result screen](docs/app_screenshot.png)
 
@@ -156,13 +161,16 @@ python train_transfer.py --head-epochs 6 --ft-epochs 5
 # 3. Evaluation -> outputs/metrics.json + figures
 python evaluate.py
 
-# 4. Run the app
+# 4. Export ONNX for the browser demo
 cd ..
+python src/export_onnx.py
+
+# 5. Run the app locally (Streamlit)
 streamlit run app.py
 ```
 
 The app downloads the trained weights from the Hugging Face Hub
-(`nattabijoanitah/bean-leaf-mobilenetv3`). To publish a new model or the Space:
+(`nattly/bean-leaf-mobilenetv3`). To publish a new model or the static Space:
 
 ```bash
 export HF_TOKEN=hf_...          # write token, never commit it
@@ -173,7 +181,8 @@ python src/publish_hf.py space
 ### Repository layout
 
 ```
-app.py                     Streamlit application
+app.py                     Streamlit application for local use
+space/                     static app deployed to Hugging Face Spaces (ONNX in the browser)
 src/config.py              paths, class names, advice text
 src/data.py                dataset loading, transforms, dataloaders
 src/models.py              SmallCNN and MobileNetV3 builders
@@ -181,7 +190,8 @@ src/engine.py              training/evaluation loops
 src/train_baseline.py      baseline training
 src/train_transfer.py      two-stage MobileNetV3 fine-tuning
 src/evaluate.py            test metrics, confusion matrices, error gallery
-src/publish_hf.py          upload model / deploy Space
+src/export_onnx.py         export the trained model to ONNX and verify it
+src/publish_hf.py          upload model / deploy the static Space
 notebooks/01_eda.ipynb     exploratory analysis (executed)
 outputs/figures/           EDA, confusion matrices, curves, errors
 docs/model_card.md         Hugging Face model card
@@ -201,8 +211,9 @@ Trained weights are **not** committed; `outputs/models/*.pt` is git-ignored.
 - **Colour/framing shortcuts.** Train with stronger colour jitter, grayscale dropout and random
   zoom-out to break the correlation between framing and label.
 - **Only three classes.** Add anthracnose and pest damage, or return "unknown".
-- **Offline use.** Export to TensorFlow Lite / ONNX so the app works without data, which matters
-  in rural areas.
+- **Offline use.** Inference already runs on the device in the browser demo, but the model and
+  runtime are downloaded on first visit. Packaging them into an Android app (TFLite/ONNX) would
+  make it work with no data at all, which matters in rural areas.
 - **No field evaluation yet.** Accuracy on real farmer photos is unknown; a small pilot with
   extension workers would be the next step.
 

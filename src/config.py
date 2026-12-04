@@ -14,7 +14,7 @@ for _d in (DATA_DIR, OUTPUT_DIR, FIG_DIR, MODEL_DIR):
     _d.mkdir(parents=True, exist_ok=True)
 
 HF_DATASET = "AI-Lab-Makerere/beans"
-HF_MODEL_REPO = "nattabijoanitah/bean-leaf-mobilenetv3"
+HF_MODEL_REPO = "nattly/bean-leaf-mobilenetv3"
 HF_MODEL_FILENAME = "mobilenetv3_beans.pt"
 
 CLASS_NAMES = ["angular_leaf_spot", "bean_rust", "healthy"]

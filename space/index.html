@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bean Leaf Doctor</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Bean Leaf Doctor</h1>
+    <p class="lede">Take a clear photo of a single bean leaf and this tool will tell you whether it
+    looks <strong>healthy</strong>, has <strong>angular leaf spot</strong>, or has <strong>bean rust</strong>.</p>
+    <p class="caption">Built for smallholder bean farmers and extension workers in Uganda.
+    Runs entirely in your browser &mdash; your photo never leaves your phone.</p>
+  </header>
+
+  <section class="picker" id="picker">
+    <div class="buttons">
+      <button type="button" id="btn-camera">Take a photo</button>
+      <button type="button" id="btn-upload" class="secondary">Choose a photo</button>
+    </div>
+    <p class="hint">Point the camera at one leaf, filling most of the frame. JPG, PNG or WEBP, up to 10&nbsp;MB.</p>
+    <input type="file" id="file-camera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="file-upload" accept="image/*" hidden>
+  </section>
+
+  <p class="status" id="status" role="status" aria-live="polite">Loading the model (about 6&nbsp;MB, first visit only)&hellip;</p>
+  <div class="error" id="error" role="alert" hidden></div>
+
+  <section id="result" hidden>
+    <img id="preview" alt="Your photo">
+    <div class="verdict" id="verdict">
+      <h2 id="verdict-title"></h2>
+      <p id="verdict-sub"></p>
+    </div>
+
+    <p class="warning" id="coverage-warning" hidden>Very little leaf is visible in this photo.
+      Move closer so one leaf fills most of the frame &mdash; the result below may be unreliable.</p>
+
+    <h2 class="section">What to do</h2>
+    <p id="advice"></p>
+
+    <h2 class="section">How sure is the model?</h2>
+    <div id="bars"></div>
+
+    <p class="info">This is a screening aid, not a diagnosis. If the leaf looks badly affected, or if
+    many plants are affected, contact your extension officer before spending money on chemicals.
+    The model was trained on photos from a limited number of fields in Uganda and may be less
+    accurate on other varieties, phone cameras or lighting conditions.</p>
+
+    <button type="button" id="btn-reset" class="secondary">Try another photo</button>
+  </section>
+
+  <details>
+    <summary>About this tool</summary>
+    <p><strong>Model:</strong> MobileNetV3-Small pre-trained on ImageNet and fine-tuned on the
+      <a href="https://huggingface.co/datasets/AI-Lab-Makerere/beans">Makerere AI Lab beans dataset</a>
+      (1,034 training / 133 validation / 128 test images).</p>
+    <p><strong>Classes:</strong> angular leaf spot, bean rust, healthy.</p>
+    <p>Test-set performance, confusion matrix and error analysis are in the
+      <a href="https://github.com/nattabijoanitah/bean-leaf-disease-detection">project README</a>.</p>
+    <p><strong>Privacy:</strong> photos are processed in memory on your device and are not uploaded or stored.</p>
+  </details>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
