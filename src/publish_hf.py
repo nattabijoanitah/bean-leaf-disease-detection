@@ -15,9 +15,15 @@ from pathlib import Path
 
 from huggingface_hub import HfApi, create_repo
 
-from config import (HF_MODEL_FILENAME, HF_MODEL_REPO, MODEL_DIR, ROOT)
+from config import HF_MODEL_FILENAME, MODEL_DIR, ROOT
 
 SPACE_REPO = "nattabijoanitah/bean-leaf-doctor"
+
+
+def repos_for(api: HfApi) -> tuple[str, str]:
+    """Derive repo ids from the token owner so any account can publish."""
+    owner = api.whoami()["name"]
+    return f"{owner}/bean-leaf-mobilenetv3", f"{owner}/bean-leaf-doctor"
 
 SPACE_README = """---
 title: Bean Leaf Doctor
@@ -36,7 +42,7 @@ Screens a photo of a bean leaf for angular leaf spot, bean rust or healthy statu
 Built with MobileNetV3-Small fine-tuned on the Makerere AI Lab beans dataset.
 
 Source code and full evaluation: see the GitHub repository linked from the model card at
-https://huggingface.co/nattabijoanitah/bean-leaf-mobilenetv3
+https://huggingface.co/{model_repo}
 """
 
 SPACE_REQUIREMENTS = """streamlit>=1.36
@@ -56,19 +62,21 @@ def get_api(token: str | None) -> HfApi:
 
 
 def publish_model(api: HfApi) -> None:
+    model_repo, _ = repos_for(api)
     ckpt = MODEL_DIR / HF_MODEL_FILENAME
     if not ckpt.exists():
         raise SystemExit(f"{ckpt} not found - run src/train_transfer.py first.")
-    create_repo(HF_MODEL_REPO, repo_type="model", exist_ok=True, token=api.token)
+    create_repo(model_repo, repo_type="model", exist_ok=True, token=api.token)
     api.upload_file(path_or_fileobj=str(ckpt), path_in_repo=HF_MODEL_FILENAME,
-                    repo_id=HF_MODEL_REPO)
+                    repo_id=model_repo)
     api.upload_file(path_or_fileobj=str(ROOT / "docs" / "model_card.md"),
-                    path_in_repo="README.md", repo_id=HF_MODEL_REPO)
-    print(f"model uploaded: https://huggingface.co/{HF_MODEL_REPO}")
+                    path_in_repo="README.md", repo_id=model_repo)
+    print(f"model uploaded: https://huggingface.co/{model_repo}")
 
 
 def publish_space(api: HfApi) -> None:
-    create_repo(SPACE_REPO, repo_type="space", space_sdk="streamlit",
+    model_repo, space_repo = repos_for(api)
+    create_repo(space_repo, repo_type="space", space_sdk="streamlit",
                 exist_ok=True, token=api.token)
     with tempfile.TemporaryDirectory() as tmp:
         stage = Path(tmp)
@@ -77,11 +85,11 @@ def publish_space(api: HfApi) -> None:
         for name in ("__init__.py", "config.py", "models.py"):
             shutil.copy(ROOT / "src" / name, stage / "src" / name)
         (stage / "requirements.txt").write_text(SPACE_REQUIREMENTS)
-        (stage / "README.md").write_text(SPACE_README)
-        api.upload_folder(folder_path=str(stage), repo_id=SPACE_REPO,
+        (stage / "README.md").write_text(SPACE_README.format(model_repo=model_repo))
+        api.upload_folder(folder_path=str(stage), repo_id=space_repo,
                           repo_type="space",
                           commit_message="Deploy bean leaf disease app")
-    print(f"space deployed: https://huggingface.co/spaces/{SPACE_REPO}")
+    print(f"space deployed: https://huggingface.co/spaces/{space_repo}")
 
 
 def main() -> None:

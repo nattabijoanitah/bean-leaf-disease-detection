@@ -134,7 +134,8 @@ extension officer" message. Photos are processed in memory and not stored.
 
 `app.py` (Streamlit) accepts a camera photo or an upload, validates it (file type, size, minimum
 dimensions, image decodability), shows the prediction with a plain-language verdict, advice, and
-the three class probabilities. Layout is single-column and tested in a browser at phone width.
+the three class probabilities. The layout is single-column with a 720px maximum width, so it
+stacks cleanly on phone screens.
 
 ![App result screen](docs/app_screenshot.png)
 

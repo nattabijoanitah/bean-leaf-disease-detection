@@ -32,4 +32,5 @@ diagnosis and should not replace an extension officer's field assessment.
 * Colour/brightness and framing differ between classes in the dataset, so part of the learned
   signal may be confounded with capture conditions rather than symptoms.
 
-Evaluation metrics and error analysis are in the GitHub repository linked from this card.
+Evaluation metrics and error analysis are in the GitHub repository:
+https://github.com/nattabijoanitah/bean-leaf-disease-detection
